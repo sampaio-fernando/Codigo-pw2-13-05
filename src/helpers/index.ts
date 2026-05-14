@@ -1,12 +1,27 @@
-import { Application } from 'express';
+// import { Application } from 'express';
 import { dateFormat } from './date.helper';
 import { moneyFormat } from './money.helper'; // <- novo helper
+import { type Application } from 'express';
 
-const helpers: Record<string, unknown> = {
-    dateFormat,
-    moneyFormat
+import {
+  type ValidationErrorsViewModel,
+  validationErrorsHelper,
+} from 'nest-validation-view';
+
+type ViewHelpers = {
+    dateFormat: typeof dateFormat;
+    moneyFormat: typeof moneyFormat;
+  validationErrors: (
+    errors: ValidationErrorsViewModel | null | undefined,
+  ) => ValidationErrorsViewModel;
 };
 
 export const registerHelpers = (app: Application): void => {
-    Object.assign(app.locals, helpers);
+  const helpers: ViewHelpers = {
+    dateFormat,
+    moneyFormat,
+    validationErrors: validationErrorsHelper,
+  };
+
+  Object.assign(app.locals, helpers);
 };

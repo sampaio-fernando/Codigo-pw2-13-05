@@ -37,9 +37,7 @@ export class ProdutoService {
             return null;
         }
 
-        const preco = dados.preco.replace('.', '').replace(',', '.');
-
-        Object.assign(produto, { ...dados, preco });
+        Object.assign(produto, { ...dados });
 
         return produto.save(); 
     }

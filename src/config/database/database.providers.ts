@@ -15,9 +15,9 @@ export const databaseProviders = [
       const dataSource = new DataSource({
         type: 'mysql',
         host: configService.get<string>('DB_HOST', 'localhost'),
-        port: Number(configService.get<string>('DB_PORT', '3306')),
+        port: Number(configService.get<string>('DB_PORT', '3360')),
         username: configService.get<string>('DB_USERNAME', 'root'),
-        password: configService.get<string>('DB_PASSWORD', ''),
+        password: configService.get<string>('DB_PASSWORD', 'root'),
         database: configService.get<string>('DB_NAME', 'pw2_app_web'),
         entities: [__dirname + '/../../**/*.entity{.ts,.js}'],
         synchronize: toBoolean(
